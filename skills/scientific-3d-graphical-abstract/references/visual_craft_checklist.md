@@ -1,19 +1,19 @@
 # Visual Craft & Domain Adaptation Checklist
 
-Distilled lessons from iterating a publication-grade IEEE graphical abstract from early wireframe drafts to final museum-grade vector artwork.
+Distilled lessons from iterating a publication-grade IEEE graphical abstract from early wireframe drafts to final publication-grade vector artwork.
 
 ## 1. Why Programmatic Figures Look "Cheap" vs. "Expensive"
 
-| Avoid ("Cheap / AI Wireframe") | Use Instead ("Nature / Leica / MIT Press") |
+| Avoid ("Cheap / AI Wireframe") | Use Instead ("Nature / journal") |
 | :--- | :--- |
 | Heavy uniform `1.2–2.0 px` pure-black `#000` boxes | Fine `0.6–0.8 px` cool-silver hairlines (`#C5CDD7`) + crisp `1.8 px` top accent rule |
-| Blunt `4 px` solid gray offset shadow rectangles | Soft diffused multi-layer `<feGaussianBlur>` museum lift shadows (`opacity 0.06–0.11`) |
+| Blunt `4 px` solid gray offset shadow rectangles | Soft diffused multi-layer `<feGaussianBlur>` soft elevation shadows (`opacity 0.06–0.11`) |
 | Flat 2-color cylinders with cartoon white specular ovals | 5-stop metallic cylindrical gradients + chamfered bevel ring + elliptical contact ambient occlusion |
 | Blurry neon/pastel radial background glow blobs | Pure gallery-white `#FFFFFF` edges + subtle faded optical dot-matrix strictly under the centerpiece |
 | AI brand palettes (cream/terracotta, teal/emerald, purple/blue) | Calm near-monochrome ink (`#15181D`, `#323842`, `#6B7482`) + 1 surgical accent (e.g., Oxford Carmine `#9F252B` or Deep Abyssal Navy `#1C4366`) |
 | Browser faux-bold on math fonts (`STIXTwoMath-Regular`) | Load full `STIX Two Text` static OTF weights (`400–700`, `Italic`) + `STIX Two Math` + `font-synthesis: none` |
 | Heavy `700 Bold` sans labels everywhere | Sleek `IBM Plex Sans 500/600` with wide letter-spacing (`0.6–1.0 px`) for uppercase section tags |
-| Raw screenshots pasted in hard black frames | White passe-partout mat (`3.5 px`) + hairline silver frame + frosted translucent caption tag |
+| Raw screenshots pasted in hard black frames | White white-mat mat (`3.5 px`) + hairline silver frame + frosted translucent caption tag |
 | Multiple column boxes + long bullet lists + secondary subtitles | Open single-scene 3D isometric centerpiece + 1–2 optical drafting loupes + tight math/tags only |
 
 ## 2. Print-Scale Readability Math (IEEE Two-Column `figure*`)
@@ -46,7 +46,7 @@ The exact same parametric isometric engine (`iso_pt(u, v, z)`) adapts directly t
   - **Loupe 2 (Control / Safety / Localization):** e.g., CBF/projection safety boundary, current-disturbance rejection, or SLAM factor-graph inset.
 - **Right Column:**
   - Top: Single crisp quantitative payoff card (e.g., tracking error / energy / planning latency vs. current speed or visibility).
-  - Middle: 1–2 real tank/field/simulator underwater frames in white passe-partout gallery mats.
+  - Middle: 1–2 real tank/field/simulator underwater frames in white white-mat gallery mats.
 - **Palette Discipline for Underwater:**
   - Keep **pure gallery white `#FFFFFF`** outside the 3D volume so it melts cleanly onto an IEEE PDF page!
   - Use calm **obsidian ink + cool slate-silver** for the structural drawing, a **whisper-light abyssal slate-blue tint (`#EBF2F7` at `0.15–0.35` opacity)** strictly inside the isometric water volume, and **one surgical accent** (Oxford Carmine `#9F252B` or Signal Ochre `#B86B19`) for hazards/constraints/active control vectors.

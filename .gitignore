@@ -4,7 +4,7 @@ __pycache__/
 .venv/
 venv/
 
-# Downloaded OTF font caches (fetched via fetch_elite_fonts.py)
+# Downloaded OTF font caches (fetched via download_fonts.py)
 fonts/
 *.otf
 *.ttf

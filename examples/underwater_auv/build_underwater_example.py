@@ -4,7 +4,7 @@ Demonstrates the full `scientific-3d-graphical-abstract` skill pipeline:
   - Parametric 3D isometric water column + seabed bathymetric plinth + depth ruler
   - Machined subsea obstacles + frosted Oxford-Carmine safety exclusion barriers (+gamma)
   - Suspended 3D AUV trajectory with seabed shadow projection, altitude drop-line, and sonar swath
-  - Two Leica/Zeiss brushed-platinum optical zoom loupes
+  - Two precision brushed-metal optical zoom loupes
   - Embedded STIX Two Text/Math + IBM Plex Sans typography (`font-synthesis: none`)
   - Exact 7.16 in IEEE two-column vector PDF + 300-DPI PNG preview
 
@@ -26,7 +26,7 @@ sys.path.insert(0, str(SKILL_ROOT / "scripts"))
 sys.path.insert(0, str(SKILL_ROOT / "templates"))
 
 from check_readability import audit_svg
-from fetch_elite_fonts import fetch_fonts
+from download_fonts import fetch_fonts
 from isometric_primitives import (
     F_MATH,
     F_SANS,
@@ -257,7 +257,7 @@ def build_svg(font_css: str) -> str:
     add(f'<path d="M 308,132 C 346,196 364,290 426,386" fill="none" stroke="{C_SLATE}" stroke-width="1.25" stroke-dasharray="5 3" marker-end="url(#arr-slate)"/>')
 
     # ==========================================================================
-    # TWO LEICA-BEZEL OPTICAL ZOOM LOUPES
+    # TWO PRECISION-BEZEL OPTICAL ZOOM LOUPES
     # ==========================================================================
     add('<polygon points="310,96 404,44 404,208 310,116" fill="url(#cone-l1)"/>')
     add(f'<polygon points="{ret_x-13:.1f},{ret_y-4:.1f} 660,200 848,198 {ret_x+13:.1f},{ret_y-4:.1f}" fill="url(#cone-l2)"/>')

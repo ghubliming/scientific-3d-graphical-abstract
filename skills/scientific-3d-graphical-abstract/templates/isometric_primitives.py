@@ -1,6 +1,6 @@
 """Reusable 3D Isometric & Industrial-Illustration SVG Primitives (Zero Dependencies).
 
-Provides the exact geometric projection, metallic/glass shaders, Leica-bezel zoom loupes,
+Provides the exact geometric projection, metallic/glass shaders, precision-bezel zoom loupes,
 gallery photo matting, and OTF font-embedding utilities used to produce Nature / IEEE /
 Science Robotics graphical abstracts in pure Python + SVG.
 """
@@ -11,7 +11,7 @@ import base64
 import math
 from pathlib import Path
 
-# Luxury near-monochrome architectural palette (no AI brand hues)
+# Clean near-monochrome architectural palette (no AI brand hues)
 PALETTE_MONOCHROME = {
     "white": "#FFFFFF",
     "paper": "#FAFBFD",
@@ -143,7 +143,7 @@ def smooth_path(pts: list[tuple[float, float]]) -> str:
 
 
 def core_defs_svg(accent: str = "#9F252B", slate: str = "#2B4861") -> str:
-    """Standard high-craft gradients, museum shadows, patterns, and arrowheads."""
+    """Standard high-craft gradients, soft elevation shadows, patterns, and arrowheads."""
     return f"""
   <linearGradient id="table-surf" x1="12%" y1="0%" x2="88%" y2="100%">
     <stop offset="0%" stop-color="#FAFBFD"/>

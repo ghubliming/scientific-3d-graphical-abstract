@@ -21,14 +21,14 @@ Build bespoke, non-AI-looking 3D isometric graphical abstracts as **pure program
    - **Hard editorial rules:** zero secondary titles/subtitles, zero long prose sentences, zero AI-brand color schemes (no neon, no generic purple/teal gradients, no heavy black wireframe boxes).
 
 2. **Prepare Official Publication Fonts (Once per Machine):**
-   - Run [fetch_elite_fonts.py](./scripts/fetch_elite_fonts.py) to download official Tiro Typeworks **STIX Two Text** (`Regular`, `Medium`, `SemiBold`, `Bold`, `Italic`, `BoldItalic`), **STIX Two Math**, and **IBM Plex Sans** (`Regular`, `Medium`, `SemiBold`, `Bold`, `Italic`):
+   - Run [download_fonts.py](./scripts/download_fonts.py) to download official Tiro Typeworks **STIX Two Text** (`Regular`, `Medium`, `SemiBold`, `Bold`, `Italic`, `BoldItalic`), **STIX Two Math**, and **IBM Plex Sans** (`Regular`, `Medium`, `SemiBold`, `Bold`, `Italic`):
      ```bash
-     python scripts/fetch_elite_fonts.py --out ./fonts
+     python scripts/download_fonts.py --out ./fonts
      ```
    - Always embed fonts via `@font-face` data URIs and set `font-synthesis: none; text-rendering: geometricPrecision;` so the browser never applies ugly faux-bold to math symbols.
 
 3. **Author the Programmatic 3D Vector SVG:**
-   - Import reusable 3D isometric math and material primitives from [isometric_primitives.py](./templates/isometric_primitives.py) (parametric `IsometricBox.pt(u, v, z)`, 5-stop machined cylinders, translucent architectural glass barriers, underwater seabed + water-column volume, Leica-bezel zoom loupes, and smooth Catmull-Rom 3D ribbons with ground shadows).
+   - Import reusable 3D isometric math and material primitives from [isometric_primitives.py](./templates/isometric_primitives.py) (parametric `IsometricBox.pt(u, v, z)`, 5-stop machined cylinders, translucent architectural glass barriers, underwater seabed + water-column volume, precision-bezel zoom loupes, and smooth Catmull-Rom 3D ribbons with ground shadows).
    - Enforce IEEE print-scale typography floor before rendering:
      $$\text{pt} = \text{px} \times \frac{W_{\text{in}} \times 72}{W_{\text{viewBox}}}$$
      On a `1260 px` viewBox printed at `7.16 in` (`0.409 pt/px`), keep primary math at `13.5–16 px` (`5.5–6.6 pt`) and labels/ticks at `>= 10.5 px` (`>= 4.3 pt`).
@@ -50,7 +50,7 @@ Build bespoke, non-AI-looking 3D isometric graphical abstracts as **pure program
    - Inspect the rendered 300-DPI PNG visually against [visual_craft_checklist.md](./references/visual_craft_checklist.md):
      - zero text/arrow overlaps or clipped loupe chords,
      - zero raw literal `_` or `{}` in SVG text (use `<tspan dy="...">` subscripts/superscripts),
-     - fine `0.6–0.8 px` hairlines + diffused `<feGaussianBlur>` museum lift instead of harsh black wireframe boxes.
+     - fine `0.6–0.8 px` hairlines + diffused `<feGaussianBlur>` soft elevation instead of harsh black wireframe boxes.
    - Iterate until clean, then ship **the vector `.pdf`** for LaTeX `\includegraphics[width=\textwidth]{...}` (do not rely on raw `.svg` in Overleaf `pdflatex`).
 
 ## References & Live Examples

@@ -3,7 +3,7 @@
 Zero third-party dependencies (Python 3.9+ stdlib only).
 
 Usage:
-    python fetch_elite_fonts.py --out ./fonts
+    python download_fonts.py --out ./fonts
 """
 
 from __future__ import annotations

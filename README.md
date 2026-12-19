@@ -1,69 +1,130 @@
 # Scientific 3D Graphical Abstract Skill
 
-> Build **publication-grade 3D isometric graphical abstracts** (IEEE, *Nature*, *Science Robotics*) as **pure programmatic vector SVG $\to$ true vector PDF**, with zero Blender/Illustrator licenses, zero raster AI artifacts, and zero external Python packages.
-
-![3D Underwater AUV Graphical Abstract Example](examples/underwater_auv/preview.png)
-
-## Why This Pipeline?
-
-Instead of raster AI image generators (which garble math, break vector scaling, and look "AI-made") or heavy 3D GUI software, this skill guides any coding agent (or human author) through a reproducible **code-to-vector** pipeline:
-
-1. **Parametric 3D Isometric Geometry in Python (`IsometricBox`) $\to$ Vector SVG:**
-   - Projects normalized 3D coordinates $(u, v, z)$ onto a sculpted isometric workspace (tabletop plinth, subsea water column + seabed bathymetry, hardware testbed).
-   - Achieves machined physical depth purely in vector SVG: 5-stop metallic cylindrical gradients, chamfered rims, elliptical floor ambient occlusion, frosted architectural glass exclusion barriers, elevated 3D splines casting ground shadows, and Leica-style brushed-platinum optical zoom loupes.
-   - Composites real robot/hardware photos seamlessly via `mix-blend-mode: multiply` or white passe-partout gallery mats.
-2. **True Publication Typography (`font-synthesis: none`):**
-   - Automatically fetches and embeds official Tiro Typeworks **STIX Two Text** (`Regular/Medium/SemiBold/Bold/Italic/BoldItalic`), **STIX Two Math**, and **IBM Plex Sans** OTF fonts — genuine optical bold vectors and calligraphic math italics, zero browser faux-bolding.
-3. **Exact Journal-Width Vector PDF Export + Print Readability Audit:**
-   - Exports exact-size vector PDFs (e.g., IEEE two-column `figure*` = `7.16 in`, single-column = `3.5 in`) via headless Chrome/Edge (`--headless=new --no-pdf-header-footer --print-to-pdf`), rasterizes a 300-DPI PNG for visual inspection, and verifies printed font-size floors (`>= 4.3 pt`).
+Build **publication-ready 3D isometric graphical abstracts** (IEEE, *Nature*, *Science Robotics*) using Python + vector SVG + headless Chrome/Edge PDF export — **no Blender, no Adobe Illustrator, no raster AI image artifacts, and no `pip install`**.
 
 ---
 
-## Requirements
+## How the Skill Trigger Pipeline Works
 
-- **Python 3.9+** (standard library only — **no `pip install`**)
-- **Google Chrome** or **Microsoft Edge** (used headlessly for SVG $\to$ vector PDF export)
-- Optional: **`pdftoppm`** (Poppler / MiKTeX / TeX Live) for 300-DPI PNG previews (automatically falls back to Chromium screenshots if absent)
+When you give this skill to an AI assistant, it turns a plain-English description of your paper into an exact-width vector PDF through a repeatable 5-step loop:
 
----
-
-## Quick Start
-
-### 1. Install as an Agent Skill (Antigravity / Claude Code / Codex / Cursor)
-
-Copy `skills/scientific-3d-graphical-abstract/` into your workspace or global skills folder:
-
-- **Antigravity:** `.agents/skills/scientific-3d-graphical-abstract/`
-- **Claude Code:** `.claude/skills/scientific-3d-graphical-abstract/`
-- **Codex:** `.codex/skills/scientific-3d-graphical-abstract/`
-
-Then prompt your agent:
-
-> *"Use the `scientific-3d-graphical-abstract` skill to design and build a 7.16 in IEEE two-column 3D graphical abstract for our paper. Include our core equations, 3D workspace scene, two optical zoom loupes, and our Table I plot. Audit the 300-DPI PNG and iterate until there are zero overlaps."*
-
-### 2. Use in Any Web Chat (Claude / ChatGPT — Zero Install)
-
-Attach [`SKILL.md`](skills/scientific-3d-graphical-abstract/SKILL.md), [`isometric_primitives.py`](skills/scientific-3d-graphical-abstract/templates/isometric_primitives.py), and [`build_underwater_example.py`](examples/underwater_auv/build_underwater_example.py) along with your paper abstract, ask the model to adapt the Python builder to your method, then run locally:
-
-```bash
-python skills/scientific-3d-graphical-abstract/scripts/fetch_elite_fonts.py --out ./fonts
-python your_builder.py
-python skills/scientific-3d-graphical-abstract/scripts/check_readability.py your_figure.svg --width-in 7.16
+```mermaid
+flowchart LR
+    A["1. Load Skill<br/>(Drop folder OR paste 1 .md file)"] --> B["2. Your Prompt<br/>(Paper abstract + rough layout)"]
+    B --> C["3. AI Writes Python 3D SVG<br/>(Isometric math + STIX Two fonts)"]
+    C --> D["4. Auto-Compile & Audit<br/>(Chrome Vector PDF + 300-DPI PNG<br/>+ pt/px readability check)"]
+    D --> E["5. Visual Polish Loop<br/>(Fix overlaps & upload PDF to Overleaf)"]
 ```
 
-### 3. Run the Included 3D Examples
+1. **You load the skill** (either as a single `.md` file or as a drop-in folder).
+2. **You describe your paper** (method equations, 3D scene idea, key table/plot metric, and any hardware/experiment PNGs).
+3. **The AI triggers the skill** and generates a Python script that builds a pure vector 3D isometric SVG with embedded publication fonts (**STIX Two Text/Math** + **IBM Plex Sans**).
+4. **Headless Chrome/Edge exports an exact journal-width vector PDF** (e.g., `7.16 in` for IEEE two-column `figure*`) plus a **300-DPI PNG preview**, and `check_readability.py` verifies every label stays legible in print (`>= 4.3 pt`).
+5. **You (or the agent) inspect the PNG**, tweak any crowded label in seconds, and drop the final `.pdf` directly into Overleaf.
+
+---
+
+## Tested Examples (Built & Verified with This Pipeline)
+
+### Example 1 — 3D Underwater AUV Planning (`examples/underwater_auv/`)
+
+**Prompt used to trigger the pipeline:**
+> *"Use the `scientific-3d-graphical-abstract` skill to create a 7.16 in IEEE two-column 3D graphical abstract for an underwater AUV trajectory planning paper (`UW-MPC`). Include a 3D seabed + translucent water column with depth scale, subsea obstacles with +gamma keep-out zones, a suspended 3D AUV trajectory casting a seabed shadow, a multibeam sonar cone, two circular zoom loupes (Hydrodynamics & Safety Projection), and a tracking-drift payoff plot."*
+
+**Actual rendered 300-DPI output (`examples/underwater_auv/preview.png`):**
+
+![3D Underwater AUV Graphical Abstract](examples/underwater_auv/preview.png)
+
+**Verified build & print-readability check:**
+```text
+Built examples/underwater_auv/underwater_example.pdf (609,252 bytes) | Preview: preview.png
+Readability audit: PASS (min_primary_pt=4.34 pt)
+```
+
+### Example 2 — 3D Tabletop Robotics Workspace (`examples/tabletop_robotics/`)
+
+![3D Tabletop Robotics Graphical Abstract](examples/tabletop_robotics/preview.png)
+
+```text
+Built examples/tabletop_robotics/tabletop_example.pdf (138,144 bytes) | Preview: preview.png
+Readability audit: PASS (min_primary_pt=4.5 pt)
+```
+
+---
+
+## Which Version Should You Use? (Beginner Guide)
+
+This repository includes **two versions** of the exact same workflow so you can pick whichever matches how you use AI:
+
+| Version | File(s) to Grab | Best For | Setup Needed |
+| :--- | :--- | :--- | :--- |
+| **Method 1: Single `.md` File** | [`standalone/scientific-3d-graphical-abstract.md`](standalone/scientific-3d-graphical-abstract.md) | **AI beginners** using ChatGPT, Claude.ai, Gemini web chat, or emailing one file to a collaborator | **Zero setup** — just upload or paste 1 file |
+| **Method 2: Skill Folder** | [`skills/scientific-3d-graphical-abstract/`](skills/scientific-3d-graphical-abstract/) | **Coding agents** (Antigravity, Claude Code, Codex, Cursor) — includes pre-tested Python helper scripts so fonts, 3D shaders, and Chrome export work reliably on the first run | Copy 1 folder into `.agents/skills/` or `.claude/skills/` |
+
+### Requirements on Your Computer (To Run the Generated Python Script)
+- **Python 3.9+** (uses standard library only — **no `pip install`**)
+- **Google Chrome** or **Microsoft Edge** (used automatically in headless mode to export vector PDF)
+- Optional: **`pdftoppm`** (included with MiKTeX / TeX Live / Poppler; falls back to Chrome screenshots automatically if not installed)
+
+---
+
+## Method 1 — Easiest for Beginners (1 Single `.md` File, Any AI Chat)
+
+If you have never used a coding agent before and only use **ChatGPT, Claude.ai, or Gemini in your browser**:
+
+1. Download **one file**: [`standalone/scientific-3d-graphical-abstract.md`](standalone/scientific-3d-graphical-abstract.md).
+2. Open a new chat in ChatGPT / Claude / Gemini and **attach that `.md` file** (plus a rough hand sketch or your paper abstract).
+3. Paste a prompt like:
+   > *"Read the attached `scientific-3d-graphical-abstract.md` skill and write a complete, runnable Python script that generates a 3D graphical abstract for my paper (7.16 in IEEE two-column width). Here is my paper summary and key equations: [paste abstract/notes]."*
+4. Save the Python script the AI gives you (e.g., `make_fig1.py`) and run it in your terminal:
+   ```bash
+   python make_fig1.py
+   ```
+5. Open the generated `graphical_abstract.png` preview. If any text overlaps or looks off, **upload that PNG back into the chat** and say *"Move label X slightly left and make equation Y larger."*
+6. When happy, upload **`graphical_abstract.pdf`** to Overleaf.
+
+---
+
+## Method 2 — Best for Coding Agents (Drop-In Skill Folder)
+
+If you use **Antigravity, Claude Code, Codex, or Cursor**, dropping the skill folder lets the agent automatically download fonts, build the SVG, run headless Chrome, check `pt/px` readability, and inspect its own PNG render in a single loop:
+
+1. Copy the folder `skills/scientific-3d-graphical-abstract/` into your project (or global) skills directory:
+
+   | Tool | Folder Destination |
+   | :--- | :--- |
+   | **Antigravity** | `.agents/skills/scientific-3d-graphical-abstract/` (or `~/.gemini/config/skills/...`) |
+   | **Claude Code** | `.claude/skills/scientific-3d-graphical-abstract/` (or `~/.claude/skills/...`) |
+   | **Codex** | `.agents/skills/scientific-3d-graphical-abstract/` (or `~/.codex/skills/...`) |
+   | **Cursor** | `.cursor/skills/scientific-3d-graphical-abstract/` (also reads `.agents/skills/`) |
+
+2. Open your project in the agent and type:
+   > *"Use the `scientific-3d-graphical-abstract` skill to build a 3D graphical abstract for our paper at 7.16 in IEEE width, run the readability check, inspect the 300-DPI PNG for overlaps, and polish until clean."*
+
+No config files or installers are needed — the agent discovers `SKILL.md` automatically.
+
+---
+
+## Try Running the Examples Yourself
 
 ```bash
-# Underwater AUV (3D water column + seabed + sonar swath + optical loupes)
+# Download official STIX Two + IBM Plex Sans fonts (one-time)
+python skills/scientific-3d-graphical-abstract/scripts/download_fonts.py --out ./fonts
+
+# Build the 3D Underwater AUV graphical abstract -> vector PDF + 300-DPI PNG
 python examples/underwater_auv/build_underwater_example.py
 
-# Tabletop Robotics (3D machined optical breadboard + glass safety walls)
+# Build the 3D Tabletop Robotics graphical abstract -> vector PDF + 300-DPI PNG
 python examples/tabletop_robotics/build_tabletop_example.py
+
+# Render any custom SVG to exact IEEE width (7.16 in) and audit print readability
+python skills/scientific-3d-graphical-abstract/scripts/render_svg_to_pdf.py my_fig.svg --width-in 7.16 --dpi 300
+python skills/scientific-3d-graphical-abstract/scripts/check_readability.py my_fig.svg --width-in 7.16
 ```
 
-### 4. Include in Overleaf / LaTeX
+### Including in Overleaf / LaTeX
 
-Always upload the exported **vector `.pdf`** (not raw `.svg`, as `pdflatex`/Inkscape does not reliably render embedded base64 OTF fonts, `mix-blend-mode`, or SVG blur filters):
+Upload the exported **vector `.pdf`** (not raw `.svg`, because Overleaf `pdflatex` / Inkscape does not reliably render embedded base64 OTF fonts, `mix-blend-mode: multiply`, or SVG blur filters):
 
 ```latex
 \begin{figure*}[t]
@@ -76,29 +137,31 @@ Always upload the exported **vector `.pdf`** (not raw `.svg`, as `pdflatex`/Inks
 
 ---
 
-## Repository Structure
+## Repository Layout
 
 ```text
 scientific-3d-graphical-abstract/
 ├── README.md
 ├── LICENSE
-├── skills/scientific-3d-graphical-abstract/
-│   ├── SKILL.md                          # Cross-agent Skill instructions
+├── standalone/
+│   └── scientific-3d-graphical-abstract.md   # Method 1: Self-contained 1-file skill (no links, paste anywhere)
+├── skills/scientific-3d-graphical-abstract/  # Method 2: Drop-in folder skill for coding agents
+│   ├── SKILL.md
 │   ├── scripts/
-│   │   ├── fetch_elite_fonts.py          # Official STIX Two + IBM Plex Sans OTF downloader
-│   │   ├── render_svg_to_pdf.py          # SVG -> exact journal-width vector PDF + 300-DPI PNG
-│   │   └── check_readability.py          # IEEE print-scale pt/px & math hygiene auditor
+│   │   ├── download_fonts.py                 # Downloads official STIX Two Text/Math + IBM Plex Sans OTFs
+│   │   ├── render_svg_to_pdf.py              # SVG -> exact journal-width vector PDF + 300-DPI PNG
+│   │   └── check_readability.py              # IEEE print-scale pt/px & math hygiene checker
 │   ├── templates/
-│   │   └── isometric_primitives.py       # 3D IsometricBox, water column, machined cylinders, Leica loupes
+│   │   └── isometric_primitives.py           # 3D IsometricBox, water column, machined cylinders, optical loupes
 │   └── references/
-│       └── visual_craft_checklist.md     # Anti-AI craft rules, pt/px math, underwater blueprint
+│       └── visual_craft_checklist.md         # Print-scale rules, anti-AI styling, underwater blueprint
 └── examples/
     ├── underwater_auv/
-    │   ├── build_underwater_example.py   # Complete 3D underwater AUV example
-    │   └── preview.png                   # 300-DPI preview
+    │   ├── build_underwater_example.py
+    │   └── preview.png
     └── tabletop_robotics/
-        ├── build_tabletop_example.py     # Generic 3D tabletop robotics example
-        └── preview.png                   # 300-DPI preview
+        ├── build_tabletop_example.py
+        └── preview.png
 ```
 
 ## License

@@ -1,7 +1,7 @@
 """Public Reference Example: 3D Isometric Tabletop Robotics Graphical Abstract.
 
 Generic, public-safe demonstration of a 3D machined tabletop workspace with
-translucent glass safety boundaries, Leica-bezel optical zoom loupes, and
+translucent glass safety boundaries, precision-bezel optical zoom loupes, and
 STIX Two Text/Math + IBM Plex Sans typography.
 
 Run from anywhere:
@@ -22,7 +22,7 @@ sys.path.insert(0, str(SKILL_ROOT / "scripts"))
 sys.path.insert(0, str(SKILL_ROOT / "templates"))
 
 from check_readability import audit_svg
-from fetch_elite_fonts import fetch_fonts
+from download_fonts import fetch_fonts
 from isometric_primitives import (
     F_MATH,
     F_SANS,
