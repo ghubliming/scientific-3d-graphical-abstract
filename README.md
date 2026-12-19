@@ -24,6 +24,21 @@ flowchart LR
 
 ---
 
+## What This Skill Locks In vs. What It Is Not
+
+This is a **publication-taste and 2.5D/3D isometric vector-diagram skill** — **not** a general-purpose 3D mesh/CAD modeler (like Blender).
+
+| Dimension | Fixed or Flexible? | What to Expect |
+| :--- | :--- | :--- |
+| **Visual taste & publication quality** | **Anchored (Locked In)** | Calm near-monochrome ink + one surgical accent color, embedded **STIX Two Text/Math** + **IBM Plex Sans** (`font-synthesis: none`), IEEE print-scale `pt/px` floors (`>= 4.3 pt`), fine hairlines, soft diffused shadows, pure `#FFFFFF` page margins, and exact-width vector PDF export. |
+| **2.5D/3D isometric vector style** | **Anchored (Locked In)** | Clean geometric primitives: parametric isometric planes and plinths, water columns, machined cylinders, translucent glass walls, elevated 3D trajectories with ground shadows, circular optical zoom loupes, and white passe-partout photo framing. |
+| **Layout, column width & domain** | **Flexible (Not Fixed)** | Does **not** force one fixed left–center–right template. Prompt freely for single-column (`3.5 in`) or two-column (`7.16 in`) widths, 0/1/2 zoom loupes, 2-panel comparisons, tabletops, drone corridors, optics benches, underwater water columns, or ML/DL latent manifolds. |
+| **Complex organic / articulated 3D meshes** | **Out of Scope Natively** | Cannot generate photorealistic or finely articulated 3D geometry from scratch (e.g., a detailed multi-DOF robot arm or custom ROV hull). Use the hybrid workflow below instead. |
+
+> **Hybrid Trick for Complex Hardware or Meshes:** Export one clean white-background PNG from **MuJoCo**, **CAD**, or **Blender**, and let this skill composite it seamlessly (`mix-blend-mode: multiply` or white passe-partout gallery mats) inside the 3D isometric vector diagram alongside crisp math, trajectories, zoom loupes, and plots.
+
+---
+
 ## Tested Examples (Built & Verified with This Pipeline)
 
 ### Example 1 — 3D Underwater AUV Planning (`examples/underwater_auv/`)
