@@ -2,7 +2,7 @@
 
 An agent skill for generating publication-ready 2.5D/3D isometric graphical abstracts (IEEE, *Nature*, *Science Robotics*) as programmatic vector SVG compiled to exact-width PDF. Requires only Python stdlib and headless Chrome/Edge — no Blender, Illustrator, or third-party Python packages.
 
-![Underwater AUV graphical abstract example](examples/underwater_auv/preview.png)
+![Transformer ("Attention Is All You Need") 3D graphical abstract example](examples/transformer_attention/preview.png)
 
 ## Scope & Limitations
 
@@ -70,14 +70,19 @@ Include the exported **vector `.pdf`**, not the raw `.svg` (`pdflatex`/Inkscape 
 
 ## Examples
 
-Run either reference builder to regenerate its vector PDF and 300-DPI preview:
+Run any reference builder to regenerate its vector PDF and 300-DPI preview:
 
 ```bash
+python examples/transformer_attention/build_transformer_example.py
 python examples/underwater_auv/build_underwater_example.py
 python examples/tabletop_robotics/build_tabletop_example.py
 ```
 
-- **`examples/underwater_auv/`** — 3D seabed and water column, sonar cone, suspended trajectories, dual zoom loupes, and metric plot (shown at top).
+- **`examples/transformer_attention/`** — Twin 3D isometric Encoder/Decoder stacks (*Attention Is All You Need*), elevated cross-attention bridge, causal mask, positional-encoding spectrum, dual attention loupes, and WMT'14 BLEU card (shown at top).
+- **`examples/underwater_auv/`** — 3D seabed and water column, sonar cone, suspended trajectories, dual zoom loupes, and metric plot:
+
+![Underwater AUV graphical abstract example](examples/underwater_auv/preview.png)
+
 - **`examples/tabletop_robotics/`** — Machined isometric tabletop workspace with glass exclusion wall and dual zoom loupes:
 
 ![Tabletop robotics graphical abstract example](examples/tabletop_robotics/preview.png)
@@ -101,6 +106,9 @@ scientific-3d-graphical-abstract/
 │   └── references/
 │       └── visual_craft_checklist.md         # Craft rules, pt/px math, domain notes
 └── examples/
+    ├── transformer_attention/
+    │   ├── build_transformer_example.py
+    │   └── preview.png
     ├── underwater_auv/
     │   ├── build_underwater_example.py
     │   └── preview.png
