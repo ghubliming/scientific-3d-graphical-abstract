@@ -1,0 +1,22 @@
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+
+# Downloaded OTF font caches (fetched via fetch_elite_fonts.py)
+fonts/
+*.otf
+*.ttf
+
+# Generated build artifacts (keep committed example preview.png files)
+*.pdf
+*.svg
+*.html
+!examples/*/preview.png
+
+# OS / Editor
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
