@@ -113,7 +113,7 @@ def build_svg(font_css: str) -> str:
     # MASTHEAD (Single line, STIX Two Text SemiBold + Italic)
     # ==========================================================================
     add(f'<rect x="26" y="14" width="2.8" height="22" fill="{C_INK}"/>')
-    add(f'<rect x="30.8" y="14" width="1.2" height="22" fill="{C_ACC}"/>')
+    add(f'<rect x="30.8" y="14" width="1.2" height="22" fill="{C_SLATE}"/>')
     add(f'<text x="41" y="32" font-family="{F_SERIF}" font-size="22.0" font-weight="600" letter-spacing="0.6" fill="{C_INK}">UW-MPC</text>')
     add(f'<text x="142" y="31" font-family="{F_SERIF}" font-size="12.2" font-style="italic" fill="{C_MUTED}">3D Underwater Planning under Currents</text>')
 
@@ -196,11 +196,11 @@ def build_svg(font_css: str) -> str:
     add(f'<path d="{smooth_path(sel_3d[1:])}" fill="none" stroke="{C_INK}" stroke-width="2.9" stroke-linecap="round"/>')
     for x, y in sel_3d[2:]:
         add(f'<circle cx="{x:.1f}" cy="{y:.1f}" r="3.3" fill="#FFFFFF" stroke="{C_INK}" stroke-width="1.5"/>')
-    add(f'<line x1="{sel_3d[0][0]:.1f}" y1="{sel_3d[0][1]:.1f}" x2="{sel_3d[1][0]:.1f}" y2="{sel_3d[1][1]+1:.1f}" stroke="{C_ACC}" stroke-width="4.0" stroke-linecap="round" marker-end="url(#arr-accent)"/>')
+    add(f'<line x1="{sel_3d[0][0]:.1f}" y1="{sel_3d[0][1]:.1f}" x2="{sel_3d[1][0]:.1f}" y2="{sel_3d[1][1]+1:.1f}" stroke="{C_SLATE}" stroke-width="4.0" stroke-linecap="round" marker-end="url(#arr-slate)"/>')
 
     # Sleek vector AUV silhouette suspended in water column at sel_3d[0]
     add(f'<ellipse cx="{auv_x:.1f}" cy="{auv_y:.1f}" rx="17" ry="6.2" transform="rotate(-16 {auv_x:.1f} {auv_y:.1f})" fill="url(#metal-cyl)" stroke="{C_INK}" stroke-width="0.8"/>')
-    add(f'<circle cx="{auv_x + 11:.1f}" cy="{auv_y - 3:.1f}" r="2.6" fill="{C_ACC}" stroke="#FFFFFF" stroke-width="0.6"/>')
+    add(f'<circle cx="{auv_x + 11:.1f}" cy="{auv_y - 3:.1f}" r="2.6" fill="{C_SLATE}" stroke="#FFFFFF" stroke-width="0.6"/>')
 
     # Clean unobstructed labels on 3D scene
     add(f'<text x="{auv_x - 28:.1f}" y="{auv_y + 18:.1f}" font-family="{F_MATH}" font-size="15.0" font-weight="700" fill="{C_INK}">x<tspan dy="2.5" font-size="10.0" font-style="italic">t</tspan></text>')
@@ -265,8 +265,8 @@ def build_svg(font_css: str) -> str:
     # Loupe 1: Hydrodynamics & Flow Model
     draw_precision_loupe(add, 480.0, 126.0, 114.0, C_SLATE)
     add('<g clip-path="url(#clip-l1)">')
-    add(f'<text x="480" y="46" font-family="{F_SANS}" font-size="11.0" font-weight="600" letter-spacing="0.9" fill="{C_INK}" text-anchor="middle">HYDRODYNAMICS</text>')
-    add(f'<line x1="418" y1="53" x2="542" y2="53" stroke="{C_RULE}" stroke-width="0.6"/>')
+    add(f'<text x="480" y="56" font-family="{F_SANS}" font-size="10.8" font-weight="600" letter-spacing="0.8" fill="{C_INK}" text-anchor="middle">HYDRODYNAMICS</text>')
+    add(f'<line x1="418" y1="63" x2="542" y2="63" stroke="{C_RULE}" stroke-width="0.6"/>')
     add(
         f'<text x="480" y="88" font-family="{F_MATH}" font-size="14.2" fill="{C_INK}" text-anchor="middle">'
         f'<tspan font-weight="700">M</tspan><tspan font-weight="700">ν̇</tspan>+<tspan font-weight="700">C</tspan>'
@@ -292,10 +292,10 @@ def build_svg(font_css: str) -> str:
     add(f'<polygon points="804,76 878,76 878,166 818,166" fill="url(#accent-hatch)"/>')
     add(f'<line x1="804" y1="76" x2="818" y2="166" stroke="{C_ACC}" stroke-width="1.25"/>')
     add(f'<line x1="794" y1="76" x2="808" y2="166" stroke="{C_ACC}" stroke-width="0.95" stroke-dasharray="4 2.5"/>')
-    add(f'<text x="754" y="46" font-family="{F_SANS}" font-size="11.0" font-weight="600" letter-spacing="0.9" fill="{C_INK}" text-anchor="middle">SAFETY PROJECTION</text>')
-    add(f'<line x1="686" y1="53" x2="822" y2="53" stroke="{C_RULE}" stroke-width="0.6"/>')
+    add(f'<text x="754" y="58" font-family="{F_SANS}" font-size="10.8" font-weight="600" letter-spacing="0.7" fill="{C_INK}" text-anchor="middle">PROJECTION Π</text>')
+    add(f'<line x1="686" y1="65" x2="822" y2="65" stroke="{C_RULE}" stroke-width="0.6"/>')
 
-    bk, ek, rk, zk1 = (674.0, 140.0), (826.0, 106.0), (782.0, 99.0), (720.0, 120.0)
+    bk, ek, rk, zk1 = (674.0, 132.0), (822.0, 100.0), (780.0, 93.0), (720.0, 114.0)
     add(f'<line x1="{bk[0]}" y1="{bk[1]}" x2="{ek[0]-6}" y2="{ek[1]+1.5}" stroke="{C_ACC}" stroke-width="1.45" stroke-dasharray="4.5 2.5" marker-end="url(#arr-accent)"/>')
     add(f'<line x1="{ek[0]}" y1="{ek[1]}" x2="{rk[0]+6}" y2="{rk[1]+1}" stroke="{C_SLATE}" stroke-width="2.0" marker-end="url(#arr-slate)"/>')
     add(f'<line x1="{bk[0]}" y1="{bk[1]}" x2="{zk1[0]-5}" y2="{zk1[1]+2}" stroke="{C_INK}" stroke-width="2.5" marker-end="url(#arr-ink)"/>')
@@ -306,14 +306,14 @@ def build_svg(font_css: str) -> str:
     add(f'<text x="{rk[0]-5}" y="{rk[1]-6}" font-family="{F_MATH}" font-size="13.2" font-weight="700" fill="{C_SLATE}" text-anchor="end">r=Π<tspan dy="2.5" font-size="8.6" font-style="italic">Ft</tspan><tspan dy="-2.5">(e</tspan><tspan dy="-3.8" font-size="8.6">k</tspan><tspan dy="3.8">)</tspan></text>')
     add(f'<text x="{zk1[0]-5}" y="{zk1[1]-7}" font-family="{F_MATH}" font-size="13.8" font-weight="700" fill="{C_INK}" text-anchor="end">z<tspan dy="-4" font-size="9.0">k+1</tspan></text>')
 
-    add(f'<rect x="640" y="168" width="228" height="80" fill="url(#chart-bg)" stroke="{C_RULE}" stroke-width="0.6"/>')
+    add(f'<rect x="640" y="154" width="228" height="74" fill="url(#chart-bg)" stroke="{C_RULE}" stroke-width="0.6"/>')
     add(
-        f'<text x="754" y="192" font-family="{F_MATH}" font-size="13.6" fill="{C_INK}" text-anchor="middle">'
+        f'<text x="754" y="177" font-family="{F_MATH}" font-size="12.8" fill="{C_INK}" text-anchor="middle">'
         f'Π<tspan dy="2.5" font-size="8.6" font-style="italic">Ft</tspan><tspan dy="-2.5">(z̃)=arg min</tspan>'
         f'<tspan dy="2.8" font-size="8.4" font-style="italic">z∈Ft</tspan><tspan dy="-2.8"> ½‖z−z̃‖</tspan>'
         f'<tspan dy="-4" font-size="8.2">2</tspan><tspan dy="6.5" dx="-4.8" font-size="8.2">2</tspan></text>'
     )
-    add(f'<text x="754" y="218" font-family="{F_SANS}" font-size="10.8" font-weight="500" fill="{C_MUTED}" text-anchor="middle">Seabed + Obstacle Margin +γ</text>')
+    add(f'<text x="754" y="200" font-family="{F_SANS}" font-size="10.6" font-weight="500" fill="{C_MUTED}" text-anchor="middle">Seabed &amp; Keep-Out +γ</text>')
     add('</g>')
 
     # ==========================================================================
@@ -380,8 +380,8 @@ def build_svg(font_css: str) -> str:
     add(
         f'<text x="759" y="520" font-family="{F_MATH}" font-size="15.4" font-weight="700" fill="{C_INK}" text-anchor="middle">'
         f'u<tspan dy="2.5" font-size="9.2" font-style="italic">t</tspan><tspan dy="-2.5">=B</tspan>'
-        f'<tspan dy="-5" font-size="9.2">†</tspan><tspan dy="5" fill="{C_ACC}">τ</tspan>'
-        f'<tspan dy="2.5" font-size="9.2" fill="{C_ACC}">0|t</tspan></text>'
+        f'<tspan dy="-5" font-size="9.2">†</tspan><tspan dy="5" fill="{C_SLATE}">τ</tspan>'
+        f'<tspan dy="2.5" font-size="9.2" fill="{C_SLATE}">0|t</tspan></text>'
     )
     add(f'<path d="M 870,502 Q 1102,502 1102,430" fill="none" stroke="{C_INK}" stroke-width="1.5" marker-end="url(#arr-ink)"/>')
 
@@ -393,7 +393,7 @@ def build_svg(font_css: str) -> str:
     add('<rect x="444" y="549" width="344" height="28" rx="2.0" fill="#FFFFFF" stroke="#C5CDD7" stroke-width="0.75"/>')
     add(
         f'<text x="616" y="568" font-family="{F_SANS}" font-size="12.2" font-weight="600" fill="{C_INK}" text-anchor="middle">'
-        f'Closed Loop: <tspan font-family="{F_MATH}" font-weight="700" fill="{C_ACC}" font-size="15.0">u</tspan><tspan dy="2.5" font-size="9.5" font-style="italic" fill="{C_ACC}">t</tspan>'
+        f'Closed Loop: <tspan font-family="{F_MATH}" font-weight="700" fill="{C_SLATE}" font-size="15.0">u</tspan><tspan dy="2.5" font-size="9.5" font-style="italic" fill="{C_SLATE}">t</tspan>'
         f'<tspan dy="-2.5"> → </tspan><tspan font-family="{F_MATH}" font-weight="700" font-size="15.0" fill="{C_INK}">x</tspan><tspan dy="2.5" font-size="9.5" font-style="italic" fill="{C_INK}">t+1</tspan>'
         f'<tspan dy="-2.5"> → replan</tspan></text>'
     )

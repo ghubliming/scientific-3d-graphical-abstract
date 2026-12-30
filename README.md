@@ -100,7 +100,7 @@ scientific-3d-graphical-abstract/
 │   ├── scripts/
 │   │   ├── download_fonts.py                 # Fetches STIX Two + IBM Plex Sans OTFs
 │   │   ├── render_svg_to_pdf.py              # SVG -> exact-width PDF + 300-DPI PNG
-│   │   └── check_readability.py              # Print-scale pt/px & math hygiene audit
+│   │   └── check_readability.py              # Print-scale pt/px, loupe-chord & math audit
 │   ├── templates/
 │   │   └── isometric_primitives.py           # IsometricBox, shaders, loupes, splines
 │   └── references/

@@ -1,7 +1,7 @@
 ---
 name: scientific-3d-graphical-abstract
 description: >-
-  Self-contained single-file skill for designing and building publication-grade
+  Self-contained single-file skill (v2) for designing and building publication-grade
   3D isometric scientific graphical abstracts (IEEE, Nature, Science Robotics)
   as programmatic vector SVG compiled to true vector PDF via headless Chrome or
   Edge, using embedded STIX Two Text/Math and IBM Plex Sans fonts. Zero external
@@ -9,27 +9,30 @@ description: >-
   assistant.
 ---
 
-# Scientific 3D Graphical Abstract (Single-File Standalone Skill)
+# Scientific 3D Graphical Abstract (Single-File Standalone Skill v2)
 
 Use this self-contained guide to generate publication-ready 3D isometric graphical abstracts as **pure programmatic vector SVG** built in Python, exported to **true vector PDF** at exact journal width via headless Chrome/Edge, and visually checked at 300 DPI.
 
 ---
 
-## 1. Layout & Editorial Rules (Follow Strictly)
+## 1. Four Non-Negotiable Layout & Color Laws (v2)
 
-- **Open 3D Artwork Composition (No Boxy Column Grids):**
-  - Anchor the center on **one 3D isometric workspace** (e.g., an optical tabletop, a 3D underwater seabed + translucent water column, or a hardware testbed).
-  - Add **1–2 circular optical zoom loupes** above the centerpiece to show key equations or geometric mechanisms up close.
-  - Place inputs (robot/vehicle hardware, sensors, neural backbone) on the **left**, a single clean quantitative payoff plot + real hardware/simulation photos on the **right**, and a receding-horizon / closed-loop return arrow along the **bottom**.
-- **Zero Secondary Titles & Zero Long Sentences:** Use crisp 1–4 word labels and exact math notation only.
-- **Calm Publication Color Discipline (No AI-Style Gradients/Neon):**
-  - Pure white `#FFFFFF` outer page margin so the figure blends invisibly onto an IEEE/journal PDF.
-  - Near-monochrome structural palette: obsidian ink (`#15181D`), dark graphite (`#323842`), pewter gray (`#6B7482`), fine silver hairlines (`0.6–0.8 px`, `#C5CDD7`), soft diffused `<feGaussianBlur>` shadows (`opacity 0.06–0.11`).
-  - **One surgical accent color** (e.g., Oxford Carmine `#9F252B` for constraints/hazards/active actions) plus one quiet slate tone (`#2B4861`) for secondary physics/water cues.
-  - **Never** use heavy `1.5 px` pure-black boxes, blunt offset shadow rectangles, or fuzzy radial background glow blobs.
-- **Seamless Photos & Renders:**
-  - For white-background hardware renders (CAD/arm/vehicle PNGs), set `style="mix-blend-mode: multiply;"` on `<image>` to remove the white rectangle automatically.
-  - Frame real experiment/simulation screenshots inside a `3.5 px` white mat border + `0.7 px` silver hairline + soft shadow + translucent small-caps label tag.
+1. **Open 3D Centerpiece + Two-Idiom Container Budget (No Stitched Box Styles):**
+   - Anchor the center on **one sculpted 3D isometric scene** (e.g., optical tabletop, 3D underwater water column, or twin 3D neural stacks).
+   - Never mix 3–4 container shapes (rounded cards + sharp boxes + open left-bar blocks + circles). Limit every figure to **at most 2 container idioms**:
+     - **Circular Optical Zoom Loupes (max 1–2):** Use *only* when tethered via a fading optical cone + dashed target reticle to a specific locus on the 3D scene. Do not replace physical zoom loupes with rectangular cards (which turns the artwork into a generic 3-column dashboard).
+     - **Unified Hairline Editorial Plates:** Give all non-loupe side panels/tables the exact same grammar — `rx="2.0"`, `0.75 px` silver border (`#C5CDD7`), `1.8 px` top rule, soft diffused `<feGaussianBlur>` lift shadow, and **`14–18 px` inner padding**.
+2. **Strict Single-Polarity Accent Color:**
+   - Never assign the surgical accent (Oxford Carmine `#9F252B`) to conflicting meanings (e.g., both "slow bottleneck/blocked mask" AND "winning benchmark/selected output").
+   - Reserve **Oxford Carmine (`#9F252B`)** *exclusively* for constraints, causal masks, safety exclusions, and degraded baselines.
+   - Encode the proposed method's hero paths, active outputs, and winning benchmark bars in **Obsidian Ink (`#15181D`)** + **Steel-Slate (`#2B4861`)**.
+3. **Cognitive Spatial Grouping (No Diagonal Ping-Pong):**
+   - Place input/mechanism panels physically adjacent to the exact 3D layer they feed or explain.
+   - Group theoretical complexity and empirical benchmark tables together into one cohesive **Payoff** zone rather than scattering Table 1 top-left and Table 2 bottom-right.
+   - Use 1–4 word tags and crisp math only — **zero secondary subtitles and zero long prose sentences**.
+4. **Circle-Chord & Arrow-Halo Clearance:**
+   - Inside a circular loupe of inner radius $R$, chord width at vertical offset $\Delta y$ shrinks to $2\sqrt{R^2 - \Delta y^2}$. Keep loupe titles within $|\Delta y| \le 0.58 R$ so every text corner stays **`>= 10–12 px`** inside the inner bezel.
+   - Never let an arrow slice through naked letters — leave generous inter-layer air and place a white halo backing pill (`rx="2" fill="#FFFFFF" fill-opacity="0.94"`) behind any label near a connector.
 
 ---
 
@@ -49,8 +52,8 @@ def iso_pt(u: float, v: float, z: float = 0.0,
 - **Physical 3D Depth Cues:**
   - **Machined 3D cylinders:** 5-stop horizontal metallic `<linearGradient>` (`#222832 -> #596474 -> #7A8697 -> #2F3744 -> #191E26`), brushed top ellipse + inner chamfer ring, and soft elliptical contact ambient occlusion underneath.
   - **Translucent glass exclusion walls / water surfaces:** Vertical `<linearGradient>` (`opacity 0.28 -> 0.05`) + razor-thin white top-edge rim highlight (`stroke="#FFFFFF" stroke-opacity="0.68"`).
-  - **Elevated 3D trajectories:** Draw a soft dashed/blurred projection of the same spline on the floor/seabed (`z = 0`) directly underneath the 3D path (`z > 0`) for instant depth perception.
-  - **Underwater scenes:** Draw the seabed plinth at `z = 0` with contour isolines, vertical glass front faces up to `z = 0.8`, a translucent water-surface top plane with specular rim, a vertical depth ruler along the front-left corner, and translucent sonar/optical cones from the vehicle down to the seabed.
+  - **Elevated 3D trajectories & 3D tensor slabs:** Draw soft ground shadows underneath elevated splines/slabs; project 2D matrices (e.g., attention heatmaps) onto isometric diamond slab tops.
+  - **Seamless photos:** Use `style="mix-blend-mode: multiply;"` on white-background hardware PNGs, and frame real screenshots in `3.5 px` white mats. Keep pure `#FFFFFF` outer page margins.
 
 ---
 
@@ -66,12 +69,11 @@ Embed all OTFs inside SVG `<style>` via base64 `@font-face` data URIs, and **alw
 ```css
 text, tspan { font-synthesis: none; text-rendering: geometricPrecision; }
 ```
-- Use `'STIX Two Text', 'STIX Two Math', serif` for math (so bold vectors hit real `STIXTwoText-Bold.otf` with zero ugly browser faux-bold).
-- Use `'IBM Plex Sans', sans-serif` at weights `500`–`600` for clean technical labels.
-- **Never** leave raw `_` or `{}` in SVG math strings — always format subscripts/superscripts with `<tspan dy="...">`.
+- Use `'STIX Two Text', 'STIX Two Math', serif` for math (bold vectors hit genuine `STIXTwoText-Bold.otf`).
+- Use `'IBM Plex Sans', sans-serif` at weights `500`–`600` for technical labels.
+- Format all subscripts/superscripts with `<tspan dy="...">` (zero literal `_` or `{}`).
 
-### Printed Font-Size Floor
-For an IEEE two-column `figure*` (`width = 7.16 in = 515.5 pt`):
+### Printed Font-Size Floor (IEEE `figure*` = `7.16 in` = `515.5 pt`)
 $$\text{Printed size (pt)} = \text{SVG font-size (px)} \times \frac{W_{\text{in}} \times 72}{W_{\text{viewBox}}}$$
 On a `1260 × 588 px` viewBox (`0.409 pt/px`):
 - Masthead title: `20–22 px` (`8.2–9.0 pt`)
@@ -83,16 +85,10 @@ On a `1260 × 588 px` viewBox (`0.409 pt/px`):
 
 ## 4. Export Exact-Width Vector PDF + 300-DPI Audit PNG
 
-1. Wrap the SVG in an HTML file with exact print page size (`@page { size: 7.1600in 3.3413in; margin: 0; }`, matching the SVG aspect ratio).
+1. Wrap the SVG in an HTML file with `@page { size: 7.1600in 3.3413in; margin: 0; }` matching the SVG aspect ratio.
 2. Export true vector PDF via headless Chrome or Microsoft Edge:
    ```bash
    chrome --headless=new --disable-gpu --no-pdf-header-footer \
           --print-to-pdf=graphical_abstract.pdf graphical_abstract.html
    ```
-3. Rasterize a 300-DPI PNG preview for visual inspection:
-   ```bash
-   pdftoppm -png -r 300 -singlefile graphical_abstract.pdf graphical_abstract
-   ```
-   *(If `pdftoppm` is not installed, use Chrome `--headless=new --window-size=1260,588 --force-device-scale-factor=3 --screenshot=graphical_abstract.png graphical_abstract.html`.)*
-4. **Visually inspect the 300-DPI PNG** and iterate until there are zero text overlaps, zero clipped loupe chords, zero raw underscores, and every primary label prints at `>= 4.3 pt`.
-5. **Upload the `.pdf` (not `.svg`) to Overleaf** and include it with `\includegraphics[width=\textwidth]{graphical_abstract.pdf}`.
+3. Rasterize a 300-DPI PNG preview (`pdftoppm -png -r 300 -singlefile graphical_abstract.pdf graphical_abstract` or Chrome `--screenshot`), inspect every corner for overlaps, rim crowding, container consistency, and single-polarity color coding, then upload **`graphical_abstract.pdf`** to Overleaf.

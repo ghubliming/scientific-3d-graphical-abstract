@@ -64,7 +64,7 @@ def build_svg(font_css: str) -> str:
 
     add(f'<rect x="0" y="0" width="{W_PX:.0f}" height="{H_PX:.0f}" fill="#FFFFFF"/>')
     add(f'<rect x="26" y="14" width="2.8" height="22" fill="{C_INK}"/>')
-    add(f'<rect x="30.8" y="14" width="1.2" height="22" fill="{C_ACC}"/>')
+    add(f'<rect x="30.8" y="14" width="1.2" height="22" fill="{C_SLATE}"/>')
     add(f'<text x="41" y="32" font-family="{F_SERIF}" font-size="22.0" font-weight="600" letter-spacing="0.6" fill="{C_INK}">SAFE-FLOW</text>')
     add(f'<text x="172" y="31" font-family="{F_SERIF}" font-size="12.6" font-style="italic" fill="{C_MUTED}">Constrained Generative Trajectory Planning on 3D Workspaces</text>')
 
@@ -97,7 +97,7 @@ def build_svg(font_css: str) -> str:
     add(f'<path d="{smooth_path(raw)}" fill="none" stroke="{C_ACC}" stroke-width="1.8" stroke-dasharray="5.5 3"/>')
     add(f'<path d="{smooth_path([(x+2.5, y+4.5) for x, y in sel[1:]])}" fill="none" stroke="#101824" stroke-width="3.2" stroke-opacity="0.14" filter="url(#ao-tight)"/>')
     add(f'<path d="{smooth_path(sel[1:])}" fill="none" stroke="{C_INK}" stroke-width="2.9" stroke-linecap="round"/>')
-    add(f'<line x1="{sel[0][0]:.1f}" y1="{sel[0][1]:.1f}" x2="{sel[1][0]:.1f}" y2="{sel[1][1]+1:.1f}" stroke="{C_ACC}" stroke-width="4.0" marker-end="url(#arr-accent)"/>')
+    add(f'<line x1="{sel[0][0]:.1f}" y1="{sel[0][1]:.1f}" x2="{sel[1][0]:.1f}" y2="{sel[1][1]+1:.1f}" stroke="{C_SLATE}" stroke-width="4.0" marker-end="url(#arr-slate)"/>')
 
     # Two precision optical zoom loupes
     draw_precision_loupe(add, 480.0, 126.0, 114.0, C_SLATE)
